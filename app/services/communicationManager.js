@@ -8,40 +8,22 @@ export function createCommunicationManager() {
     timeout: 10000
   })
 
-  async function getCategories() {
-    const response = await api.get('/categories.php')
-    return response.data.categories ?? []
-  }
-
-  async function searchItems(query) {
-    const response = await api.get('/search.php', {
-      params: { s: query }
-    })
-    return response.data.meals ?? []
-  }
-
-  async function getItemsByCategory(category) {
-    const response = await api.get('/filter.php', {
-      params: { c: category }
-    })
-    return response.data.meals ?? []
-  }
-
   async function getMonsterById(index) {
     const response = await api.get(`/monsters/${index}`)
     return response.data
   }
 
-  async function getMonsters() {
-    const response = await api.get('/monsters')
+  async function getMonsters({ name = '', challengeRating = '' } = {}) {
+    const params = {}
+    if (name.trim()) params.name = name.trim()
+    if (challengeRating) params.challenge_rating = challengeRating
+
+    const response = await api.get('/monsters', { params })
     return response.data.results ?? []
   }
 
   return {
-    getCategories,
-    searchItems,
-    getItemsByCategory,
-    getMonsterById,
-    getMonsters
+    getMonsters,
+    getMonsterById
   }
 }

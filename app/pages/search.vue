@@ -7,14 +7,17 @@ const favorites = useFavoritesStore()
 const searchText = ref(String(route.query.q ?? ''))
 const { query, results, loading, error, search } = useSearch()
 
+if (searchText.value.trim()) {
+  await search(searchText.value)
+}
+
 watch(
   () => route.query.q,
   (value) => {
     const routeQuery = String(value ?? '').trim()
     searchText.value = routeQuery
     search(routeQuery)
-  },
-  { immediate: true }
+  }
 )
 
 useHead({

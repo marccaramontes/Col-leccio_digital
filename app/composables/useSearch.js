@@ -22,14 +22,16 @@ export function useSearch() {
 
     loading.value = true
     try {
-      const searchResults = await communicationManager.searchItems(query.value)
+      const searchResults = await communicationManager.getMonsters({
+        name: query.value
+      })
       if (currentSearch === searchNumber) {
         results.value = searchResults
       }
     } catch (requestError) {
       if (currentSearch === searchNumber) {
-        console.error('No s’ha pogut completar la cerca.', requestError)
-        error.value = 'No s’ha pogut completar la cerca. Comprova la connexió i torna-ho a provar.'
+        console.error('No se pudo completar la búsqueda de monstruos.', requestError)
+        error.value = 'No se pudo completar la búsqueda. Comprueba la conexión e inténtalo de nuevo.'
       }
     } finally {
       if (currentSearch === searchNumber) {

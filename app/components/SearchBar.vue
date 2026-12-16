@@ -14,10 +14,10 @@ const emit = defineEmits(['update:modelValue', 'search'])
     <input
       :value="props.modelValue"
       type="search"
-      placeholder="Prova “pasta”, “curry”..."
-      aria-label="Cerca receptes"
+      placeholder="Por ejemplo, dragón..."
+      aria-label="Buscar monstruos"
       @input="emit('update:modelValue', $event.target.value)"
     >
-    <button class="primary-button" type="submit">Cercar</button>
+    <button class="primary-button" type="submit">Buscar</button>
   </form>
 </template>

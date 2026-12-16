@@ -27,8 +27,8 @@ function submitSearch() {
     </NuxtLink>
 
     <form class="header-search" role="search" @submit.prevent="submitSearch">
-      <input v-model="searchText" type="search" placeholder="Busca una recepta..." aria-label="Busca una recepta">
-      <button type="submit">Cercar</button>
+      <input v-model="searchText" type="search" placeholder="Busca un monstruo..." aria-label="Busca un monstruo">
+      <button type="submit">Buscar</button>
     </form>
 
     <nav class="header-nav" aria-label="Navegació principal">
