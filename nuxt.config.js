@@ -10,11 +10,11 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'Receptari — La teva col·lecció digital',
+      title: 'Bestiario D&D — Colección de monstruos',
       meta: [
         {
           name: 'description',
-          content: 'Explora receptes, descobreix nous plats i desa els teus preferits.'
+          content: 'Explora monstruos de Dungeons & Dragons, consulta sus características y guarda tus favoritos.'
         }
       ]
     }

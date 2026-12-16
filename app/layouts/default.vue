@@ -5,7 +5,7 @@
       <slot />
     </main>
     <footer class="site-footer">
-      <a href="https://www.themealdb.com/" target="_blank" rel="noopener noreferrer">Dades de TheMealDB</a>
+      <a href="https://www.dnd5eapi.co/" target="_blank" rel="noopener noreferrer">Datos de D&D 5e SRD API</a>
     </footer>
   </div>
 </template>
