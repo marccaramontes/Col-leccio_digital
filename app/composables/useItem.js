@@ -7,8 +7,8 @@ export function useItem() {
   const id = computed(() => String(route.params.id))
 
   const { data: item, pending, error } = useAsyncData(
-    () => `meal-${id.value}`,
-    () => communicationManager.getItemById(id.value),
+    () => `monster-${id.value}`,
+    () => communicationManager.getMonsterById(id.value),
     { watch: [id] }
   )
 

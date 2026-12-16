@@ -1,85 +1,60 @@
 <script setup>
-import { computed } from 'vue'
-import { useFavoritesStore } from '~/stores/favoritesStore'
-
-definePageMeta({
-  alias: ['/meals/:id']
-})
-
-const favorites = useFavoritesStore()
-const { item: meal, pending, error } = useItem()
+const { item: monster, pending, error } = useItem()
 
 useHead({
-  title: () => meal.value ? `${meal.value.strMeal} | Receptari` : 'Detall de recepta | Receptari'
+  title: () => monster.value
+    ? `${monster.value.name} | Bestiario`
+    : 'Detalle del monstruo | Bestiario'
 })
-
-const ingredients = computed(() => {
-  if (!meal.value) return []
-  return Array.from({ length: 20 }, (_, index) => {
-    const number = index + 1
-    const ingredient = meal.value[`strIngredient${number}`]?.trim()
-    const measure = meal.value[`strMeasure${number}`]?.trim()
-    return ingredient ? { ingredient, measure } : null
-  }).filter(Boolean)
-})
-
-const instructions = computed(() => (meal.value?.strInstructions ?? '')
-  .split(/\r?\n/)
-  .map((step) => step.trim())
-  .filter(Boolean))
 </script>
 
 <template>
   <div class="page-container detail-page">
-    <NuxtLink class="back-link" to="/">← Tornar a explorar</NuxtLink>
-    <div v-if="pending" class="state-message" role="status">Carregant la recepta...</div>
-    <div v-else-if="error" class="state-message error-message" role="alert">No s’ha pogut carregar aquesta recepta.</div>
-    <div v-else-if="!meal" class="state-message">Aquesta recepta no existeix o ja no està disponible.</div>
-    <article v-else class="recipe-detail">
-      <div class="detail-photo">
-        <img :src="meal.strMealThumb" :alt="meal.strMeal">
-        <span class="meal-tag">{{ meal.strCategory }}</span>
-      </div>
-      <div class="detail-content">
-        <p class="eyebrow">{{ meal.strArea }} CUISINE <span v-if="meal.strTags">· {{ meal.strTags.replaceAll(',', ' · ') }}</span></p>
-        <h1>{{ meal.strMeal }}</h1>
-        <button
-          class="primary-button"
-          :class="{ 'is-saved': favorites.isFavorite(meal.idMeal) }"
-          type="button"
-          :aria-pressed="favorites.isFavorite(meal.idMeal)"
-          @click="favorites.toggleFavorite(meal)"
-        >
-          {{ favorites.isFavorite(meal.idMeal) ? '♥ A la teva col·lecció' : '♡ Afegir a la col·lecció' }}
-        </button>
+    <NuxtLink class="back-link" to="/">← Volver a los monstruos</NuxtLink>
 
-        <section class="recipe-block">
-          <div class="section-heading detail-section-heading">
-            <h2>Ingredients</h2>
-            <span class="result-count">{{ ingredients.length }} ingredients</span>
-          </div>
-          <ul class="ingredient-list">
-            <li v-for="item in ingredients" :key="item.ingredient">
-              <span>{{ item.ingredient }}</span><span>{{ item.measure }}</span>
-            </li>
-          </ul>
-        </section>
+    <p v-if="pending" class="state-message" role="status">
+      Cargando monstruo...
+    </p>
 
-        <section class="recipe-block">
-          <div class="section-heading detail-section-heading">
-            <h2>Preparació</h2>
-          </div>
-          <ol class="instruction-list">
-            <li v-for="(step, index) in instructions" :key="index">
-              <span class="step-number">{{ String(index + 1).padStart(2, '0') }}</span>
-              <p>{{ step }}</p>
-            </li>
-          </ol>
-        </section>
-        <a v-if="meal.strYoutube" class="text-link video-link" :href="meal.strYoutube" target="_blank" rel="noopener noreferrer">
-          Mira el vídeo de la recepta <span>↗</span>
-        </a>
-      </div>
+    <p v-else-if="error" class="state-message error-message" role="alert">
+      No se pudo cargar el monstruo.
+    </p>
+
+    <p v-else-if="!monster" class="state-message">
+      No se encontró este monstruo.
+    </p>
+
+    <article v-else>
+      <h1>{{ monster.name }}</h1>
+      <p>{{ monster.size }} · {{ monster.type }} · {{ monster.alignment }}</p>
+
+      <h2>Datos</h2>
+      <ul>
+        <li>Clase de armadura: {{ monster.armor_class?.[0]?.value ?? '—' }}</li>
+        <li>Puntos de golpe: {{ monster.hit_points }}</li>
+        <li>Velocidad: {{ monster.speed?.walk ?? '—' }}</li>
+        <li>Desafío: {{ monster.challenge_rating }}</li>
+        <li>Experiencia: {{ monster.xp }} PX</li>
+      </ul>
+
+      <h2>Características</h2>
+      <ul>
+        <li>Fuerza: {{ monster.strength }}</li>
+        <li>Destreza: {{ monster.dexterity }}</li>
+        <li>Constitución: {{ monster.constitution }}</li>
+        <li>Inteligencia: {{ monster.intelligence }}</li>
+        <li>Sabiduría: {{ monster.wisdom }}</li>
+        <li>Carisma: {{ monster.charisma }}</li>
+      </ul>
+
+      <section v-if="monster.actions?.length">
+        <h2>Acciones</h2>
+        <ul>
+          <li v-for="action in monster.actions" :key="action.name">
+            <strong>{{ action.name }}:</strong> {{ action.desc }}
+          </li>
+        </ul>
+      </section>
     </article>
   </div>
 </template>

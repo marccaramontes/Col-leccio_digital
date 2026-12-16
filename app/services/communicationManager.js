@@ -27,11 +27,9 @@ export function createCommunicationManager() {
     return response.data.meals ?? []
   }
 
-  async function getItemById(id) {
-    const response = await api.get('/lookup.php', {
-      params: { i: id }
-    })
-    return response.data.meals?.[0] ?? null
+  async function getMonsterById(index) {
+    const response = await api.get(`/monsters/${index}`)
+    return response.data
   }
 
   async function getMonsters() {
@@ -43,7 +41,7 @@ export function createCommunicationManager() {
     getCategories,
     searchItems,
     getItemsByCategory,
-    getItemById,
+    getMonsterById,
     getMonsters
   }
 }
