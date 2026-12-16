@@ -34,10 +34,16 @@ export function createCommunicationManager() {
     return response.data.meals?.[0] ?? null
   }
 
+  async function getMonsters() {
+    const response = await api.get('/monsters')
+    return response.data.results ?? []
+  }
+
   return {
     getCategories,
     searchItems,
     getItemsByCategory,
-    getItemById
+    getItemById,
+    getMonsters
   }
 }

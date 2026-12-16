@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   runtimeConfig: {
     public: {
-      apiBase: 'https://www.themealdb.com/api/json/v1/1'
+      apiBase: 'https://www.dnd5eapi.co/api/2014'
     }
   },
   app: {
