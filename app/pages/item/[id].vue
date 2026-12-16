@@ -1,4 +1,7 @@
 <script setup>
+import { useFavoritesStore } from '~/stores/favoritesStore'
+
+const favorites = useFavoritesStore()
 const { item: monster, pending, error } = useItem()
 
 useHead({
@@ -27,6 +30,13 @@ useHead({
     <article v-else>
       <h1>{{ monster.name }}</h1>
       <p>{{ monster.size }} · {{ monster.type }} · {{ monster.alignment }}</p>
+      <button
+        class="primary-button"
+        :aria-pressed="favorites.isFavorite(monster.index)"
+        @click="favorites.toggleFavorite(monster)"
+      >
+        {{ favorites.isFavorite(monster.index) ? 'Quitar de favoritos' : 'Guardar en favoritos' }}
+      </button>
 
       <h2>Datos</h2>
       <ul>

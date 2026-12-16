@@ -2,8 +2,8 @@
 import { useFavoritesStore } from '~/stores/favoritesStore'
 
 useHead({
-  title: 'La meva col·lecció | Receptari',
-  meta: [{ name: 'description', content: 'Les teves receptes preferides, totes en un mateix lloc.' }]
+  title: 'Monstruos favoritos | Bestiario',
+  meta: [{ name: 'description', content: 'Tu colección personal de monstruos.' }]
 })
 
 const favorites = useFavoritesStore()
@@ -12,26 +12,26 @@ const favorites = useFavoritesStore()
 <template>
   <div class="page-container favorites-page">
     <section class="favorites-intro">
-      <h1>La meva col·lecció</h1>
+      <h1>Mis monstruos favoritos</h1>
     </section>
 
-    <div v-if="favorites.favorites.length" class="meal-grid">
-      <ItemCard v-for="meal in favorites.favorites" :key="meal.idMeal" :meal="meal">
+    <div v-if="favorites.favorites.length" class="monster-grid">
+      <ItemCard v-for="monster in favorites.favorites" :key="monster.index" :monster="monster">
         <template #actions>
           <button
             class="save-button is-saved"
             type="button"
-            :aria-label="`Treure ${meal.strMeal} dels favorits`"
-            @click="favorites.removeFavorite(meal.idMeal)"
+            :aria-label="`Quitar ${monster.name} de favoritos`"
+            @click="favorites.removeFavorite(monster.index)"
           >
-            ♥ Treure
+            Quitar
           </button>
         </template>
       </ItemCard>
     </div>
     <div v-else class="empty-collection">
-      <p>Encara no has desat cap recepta.</p>
-      <NuxtLink class="primary-button" to="/">Explorar receptes</NuxtLink>
+      <p>Aún no has guardado ningún monstruo.</p>
+      <NuxtLink class="primary-button" to="/">Explorar monstruos</NuxtLink>
     </div>
   </div>
 </template>

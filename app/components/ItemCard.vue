@@ -1,6 +1,6 @@
 <script setup>
 defineProps({
-  meal: {
+  monster: {
     type: Object,
     required: true
   }
@@ -8,13 +8,19 @@ defineProps({
 </script>
 
 <template>
-  <article class="meal-card">
-    <NuxtLink class="meal-image-link" :to="`/item/${meal.idMeal}`">
-      <img :src="meal.strMealThumb" :alt="meal.strMeal" loading="lazy">
-      <span v-if="meal.strCategory" class="meal-tag">{{ meal.strCategory }}</span>
+  <article class="monster-card">
+    <NuxtLink class="monster-link" :to="`/item/${monster.index}`">
+      <div class="monster-placeholder">{{ monster.type || 'Bestia' }}</div>
     </NuxtLink>
-    <div class="meal-card-content">
-      <NuxtLink class="meal-title" :to="`/item/${meal.idMeal}`">{{ meal.strMeal }}</NuxtLink>
+    <div class="monster-card-content">
+      <div>
+        <NuxtLink class="monster-title" :to="`/item/${monster.index}`">
+          {{ monster.name }}
+        </NuxtLink>
+        <p class="monster-type">
+          {{ monster.size }}<span v-if="monster.size && monster.type"> · </span>{{ monster.type }}
+        </p>
+      </div>
       <slot name="actions" />
     </div>
   </article>

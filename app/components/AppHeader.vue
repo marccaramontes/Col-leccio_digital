@@ -22,8 +22,8 @@ function submitSearch() {
 
 <template>
   <header class="site-header">
-    <NuxtLink class="brand" to="/" aria-label="Receptari, inici">
-      Receptari
+    <NuxtLink class="brand" to="/" aria-label="Inicio del bestiario">
+      Bestiario
     </NuxtLink>
 
     <form class="header-search" role="search" @submit.prevent="submitSearch">

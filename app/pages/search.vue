@@ -18,8 +18,8 @@ watch(
 )
 
 useHead({
-  title: () => query.value ? `Cerca: ${query.value} | Receptari` : 'Cercar receptes | Receptari',
-  meta: [{ name: 'description', content: 'Cerca receptes pel seu nom al receptari digital.' }]
+  title: () => query.value ? `Buscar: ${query.value} | Bestiario` : 'Buscar monstruos | Bestiario',
+  meta: [{ name: 'description', content: 'Busca bestias y monstruos de Dungeons & Dragons.' }]
 })
 
 function submitSearch(value) {
@@ -27,15 +27,15 @@ function submitSearch(value) {
   navigateTo(value.trim() ? { path: '/search', query: { q: value.trim() } } : '/search')
 }
 
-function toggleFavorite(meal) {
-  favorites.toggleFavorite(meal)
+function toggleFavorite(monster) {
+  favorites.toggleFavorite(monster)
 }
 </script>
 
 <template>
   <div class="page-container search-page">
     <section class="search-page-intro">
-      <h1>Cerca receptes</h1>
+      <h1>Buscar monstruos</h1>
       <SearchBar v-model="searchText" @search="submitSearch" />
     </section>
 
@@ -44,30 +44,30 @@ function toggleFavorite(meal) {
         <div>
           <h2>“{{ query }}”</h2>
         </div>
-        <span v-if="results.length" class="result-count">{{ results.length }} receptes</span>
+        <span v-if="results.length" class="result-count">{{ results.length }} monstruos</span>
       </div>
 
-      <div v-if="loading" class="state-message" role="status">Buscant receptes...</div>
+      <div v-if="loading" class="state-message" role="status">Buscando monstruos...</div>
       <div v-else-if="error" class="state-message error-message" role="alert">{{ error }}</div>
       <div v-else-if="!results.length" class="state-message">
-        No hem trobat receptes amb aquest nom. Prova una altra cerca.
+        No se encontraron monstruos con ese nombre.
       </div>
-      <div v-else class="meal-grid">
-        <ItemCard v-for="meal in results" :key="meal.idMeal" :meal="meal">
+      <div v-else class="monster-grid">
+        <ItemCard v-for="monster in results" :key="monster.index" :monster="monster">
           <template #actions>
             <button
               class="save-button"
-              :class="{ 'is-saved': favorites.isFavorite(meal.idMeal) }"
+              :class="{ 'is-saved': favorites.isFavorite(monster.index) }"
               type="button"
-              :aria-pressed="favorites.isFavorite(meal.idMeal)"
-              @click="toggleFavorite(meal)"
+              :aria-pressed="favorites.isFavorite(monster.index)"
+              @click="toggleFavorite(monster)"
             >
-              {{ favorites.isFavorite(meal.idMeal) ? '♥ Desat' : '♡ Desar' }}
+              {{ favorites.isFavorite(monster.index) ? 'Guardado' : 'Guardar' }}
             </button>
           </template>
         </ItemCard>
       </div>
     </section>
-    <p v-else class="state-message">Escriu el nom d’una recepta o d’un ingredient per començar.</p>
+    <p v-else class="state-message">Escribe el nombre de un monstruo para empezar.</p>
   </div>
 </template>

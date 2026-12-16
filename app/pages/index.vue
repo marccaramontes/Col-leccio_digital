@@ -1,16 +1,22 @@
 <script setup>
 import { createCommunicationManager } from '~/services/communicationManager'
+import { useFavoritesStore } from '~/stores/favoritesStore'
 
 const communicationManager = createCommunicationManager()
+const favorites = useFavoritesStore()
 
 useHead({
-  title: 'Bestiario | Receptari'
+  title: 'Bestiario | D&D'
 })
 
 const { data: monsters, pending, error } = await useAsyncData(
   'monsters',
   () => communicationManager.getMonsters()
 )
+
+function toggleFavorite(monster) {
+  favorites.toggleFavorite(monster)
+}
 </script>
 
 <template>
@@ -28,12 +34,20 @@ const { data: monsters, pending, error } = await useAsyncData(
       No hay monstruos disponibles.
     </p>
 
-    <ul v-else>
-      <li v-for="monster in monsters" :key="monster.index">
-        <NuxtLink :to="`/item/${monster.index}`">
-          {{ monster.name }}
-        </NuxtLink>
-      </li>
-    </ul>
+    <div v-else class="monster-grid">
+      <ItemCard v-for="monster in monsters" :key="monster.index" :monster="monster">
+        <template #actions>
+          <button
+            class="save-button"
+            :class="{ 'is-saved': favorites.isFavorite(monster.index) }"
+            type="button"
+            :aria-pressed="favorites.isFavorite(monster.index)"
+            @click="toggleFavorite(monster)"
+          >
+            {{ favorites.isFavorite(monster.index) ? 'Guardado' : 'Guardar' }}
+          </button>
+        </template>
+      </ItemCard>
+    </div>
   </div>
 </template>

@@ -1,14 +1,14 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
-const STORAGE_KEY = 'receptari-favorites'
+const STORAGE_KEY = 'dnd-monster-favorites'
 
 export const useFavoritesStore = defineStore('favorites', () => {
   const favorites = ref([])
   const hydrated = ref(false)
 
-  function isFavorite(id) {
-    return favorites.value.some((meal) => meal.idMeal === id)
+  function isFavorite(index) {
+    return favorites.value.some((monster) => monster.index === index)
   }
 
   function save() {
@@ -17,7 +17,7 @@ export const useFavoritesStore = defineStore('favorites', () => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites.value))
     } catch (error) {
-      console.error('No s’han pogut desar els favorits.', error)
+      console.error('Could not save monster favorites.', error)
     }
   }
 
@@ -31,38 +31,39 @@ export const useFavoritesStore = defineStore('favorites', () => {
 
       const parsed = JSON.parse(saved)
       if (Array.isArray(parsed)) {
-        favorites.value = parsed.filter((meal) => meal?.idMeal && meal?.strMeal)
+        favorites.value = parsed.filter((monster) => monster?.index && monster?.name)
       } else {
-        console.error('Les dades desades dels favorits no tenen un format vàlid.')
+        console.error('Saved monster favorites have an invalid format.')
       }
     } catch (error) {
-      console.error('No s’han pogut llegir els favorits desats.', error)
+      console.error('Could not read saved monster favorites.', error)
     }
   }
 
-  function addFavorite(meal) {
-    if (isFavorite(meal.idMeal)) return
+  function addFavorite(monster) {
+    if (isFavorite(monster.index)) return
 
     favorites.value.push({
-      idMeal: meal.idMeal,
-      strMeal: meal.strMeal,
-      strMealThumb: meal.strMealThumb,
-      strCategory: meal.strCategory ?? '',
-      strArea: meal.strArea ?? ''
+      index: monster.index,
+      name: monster.name,
+      size: monster.size ?? '',
+      type: monster.type ?? '',
+      alignment: monster.alignment ?? '',
+      challenge_rating: monster.challenge_rating ?? ''
     })
     save()
   }
 
-  function removeFavorite(id) {
-    favorites.value = favorites.value.filter((meal) => meal.idMeal !== id)
+  function removeFavorite(index) {
+    favorites.value = favorites.value.filter((monster) => monster.index !== index)
     save()
   }
 
-  function toggleFavorite(meal) {
-    if (isFavorite(meal.idMeal)) {
-      removeFavorite(meal.idMeal)
+  function toggleFavorite(monster) {
+    if (isFavorite(monster.index)) {
+      removeFavorite(monster.index)
     } else {
-      addFavorite(meal)
+      addFavorite(monster)
     }
   }
 
